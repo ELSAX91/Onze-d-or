@@ -19,3 +19,12 @@ h1{font-size:40px}
 label{display:flex;flex-direction:column;gap:4px;font-weight:500}
 input,select{min-height:48px;padding:8px 12px;font:400 18px "Barlow Semi Condensed",sans-serif;border:2px solid var(--or);border-radius:6px;background:var(--blanc);color:var(--noir)}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px}
+[hidden]{display:none!important}
+form,#liste{display:flex;flex-direction:column;gap:14px}
+p{margin:0;text-align:center}
+.erreur{color:#a11;font-weight:600}
+.erreur:empty,#liste:empty{display:none}
+.code{font-size:40px;font-weight:700;letter-spacing:.2em}
+.encadre{padding:12px;border:2px solid var(--or);border-radius:6px;background:var(--blanc);font-weight:600}
+ul{list-style:none;margin:0;padding:0}
+li{padding:12px;border-bottom:1px solid var(--or);font-weight:500}

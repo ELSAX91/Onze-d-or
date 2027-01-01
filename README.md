@@ -1,19 +1,22 @@
 # Onze d'Or
 
-Étape 1 : page d'accueil et navigation. Les compétitions arrivent à l'étape 2 (Supabase).
+Étape 2 : créer une compétition, la rejoindre avec un code, retrouver son équipe. La draft arrive ensuite.
 
-## Mettre en ligne
-1. Créer un compte sur github.com, puis « New repository » : nom `onze-d-or`, visibilité **Public**.
-2. Décompresser l'archive sur l'ordinateur.
-3. Dans le dépôt : « uploading an existing file » (ou Add file > Upload files). Glisser le **contenu** du dossier `onze-d-or` (dont le dossier `assets`), puis « Commit changes ».
-4. Settings > Pages > Source : « Deploy from a branch », branche `main`, dossier `/ (root)`, puis Save.
-5. Après quelques minutes, le site est à l'adresse `https://TON-PSEUDO.github.io/onze-d-or/`.
+## Installer la base (une seule fois)
+1. Supabase > Authentication > Sign In / Providers : activer « Allow anonymous sign-ins ».
+2. Supabase > SQL Editor > New query : coller tout `supabase/schema.sql`, puis Run.
+3. Nouvelle requête, avec ta propre phrase (12 caractères minimum), puis Run :
+   `select private.definir_code_organisateur('ta phrase secrète');`
+
+Ne jamais écrire cette phrase dans un fichier du dépôt.
+
+## Publier
+GitHub > Settings > Pages > « Deploy from a branch », branche `main`, dossier `/ (root)`.
 
 ## Tester
-Ouvrir index.html sur l'ordinateur, puis l'adresse en ligne sur Android et iPhone.
-
-## Mettre à jour
-Add file > Upload files, déposer les fichiers modifiés au même emplacement, Commit changes.
+1. Sur un téléphone : créer une compétition et noter le code de récupération.
+2. Sur un second : rejoindre avec le code à 6 caractères.
+3. Les deux équipes doivent apparaître dans le salon (actualisé toutes les 5 secondes).
 
 ## Ne jamais mettre dans ce dépôt
-La base de joueurs (CSV/JSON), la clé `service_role` de Supabase, le code organisateur.
+La base de joueurs (CSV/JSON), les clés `secret` ou `service_role`, le mot de passe de la base, le code organisateur.

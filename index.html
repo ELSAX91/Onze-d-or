@@ -22,23 +22,48 @@
   </section>
   <section id="creer" hidden>
     <h2>Créer une compétition</h2>
-    <label>Code organisateur<input type="password" autocomplete="off"></label>
-    <label>Nom de la compétition<input id="nom" maxlength="40"></label>
-    <button type="button" class="bouton" id="hasard">Proposer un nom</button>
-    <label>Nombre de participants<select><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-    <button type="button" class="bouton plein" disabled>Créer (bientôt disponible)</button>
+    <form>
+      <label>Code organisateur<input name="organisateur" type="password" autocomplete="off" required></label>
+      <label>Nom de la compétition<input id="nom" name="nom" minlength="2" maxlength="40" required></label>
+      <button type="button" class="bouton" id="hasard">Proposer un nom</button>
+      <label>Nombre de participants<select name="places"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label id="format">Format<select name="format"><option value="unique">Match unique</option><option value="serie">Premier à deux victoires</option></select></label>
+      <label>Nom de ton équipe<input name="equipe" minlength="2" maxlength="24" required></label>
+      <button class="bouton plein">Créer</button>
+      <p class="erreur" role="alert"></p>
+    </form>
   </section>
   <section id="rejoindre" hidden>
     <h2>Rejoindre une compétition</h2>
-    <label>Code de la compétition<input maxlength="8" autocapitalize="characters" autocomplete="off"></label>
-    <button type="button" class="bouton plein" disabled>Rejoindre (bientôt disponible)</button>
+    <form>
+      <label>Code de la compétition<input name="code" minlength="6" maxlength="6" autocapitalize="characters" autocomplete="off" required></label>
+      <label>Nom de ton équipe<input name="equipe" minlength="2" maxlength="24" required></label>
+      <button class="bouton plein">Rejoindre</button>
+      <p class="erreur" role="alert"></p>
+    </form>
   </section>
   <section id="reprendre" hidden>
     <h2>Reprendre ma compétition</h2>
-    <label>Code de récupération<input autocapitalize="characters" autocomplete="off"></label>
-    <button type="button" class="bouton plein" disabled>Reprendre (bientôt disponible)</button>
+    <div id="liste"></div>
+    <form>
+      <label>Code de récupération<input name="recuperation" autocapitalize="characters" autocomplete="off" required></label>
+      <button class="bouton plein">Reprendre</button>
+      <p class="erreur" role="alert"></p>
+    </form>
+  </section>
+  <section id="salon" hidden>
+    <h2 id="salon-nom"></h2>
+    <p class="code" id="salon-code"></p>
+    <button type="button" class="bouton" id="copier">Copier le code</button>
+    <p id="recup" class="encadre" hidden></p>
+    <p id="salon-places"></p>
+    <ul id="equipes"></ul>
+    <p class="erreur" role="alert"></p>
+    <a class="lien" href="#accueil">Retour à l’accueil</a>
   </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
