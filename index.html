@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F6">
+<title>Onze d'Or</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="#accueil">Onze d’Or</a></header>
+<main>
+  <section id="accueil">
+    <h1>Crée ton onze.<br>Défie tes amis.</h1>
+    <div class="terrain" role="img" aria-label="Terrain avec onze postes en 4-3-3"></div>
+    <a class="bouton plein" href="#creer">Créer une compétition</a>
+    <a class="bouton" href="#rejoindre">Rejoindre une compétition</a>
+    <a class="lien" href="#reprendre">Reprendre ma compétition</a>
+  </section>
+  <section id="creer" hidden>
+    <h2>Créer une compétition</h2>
+    <label>Code organisateur<input type="password" autocomplete="off"></label>
+    <label>Nom de la compétition<input id="nom" maxlength="40"></label>
+    <button type="button" class="bouton" id="hasard">Proposer un nom</button>
+    <label>Nombre de participants<select><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+    <button type="button" class="bouton plein" disabled>Créer (bientôt disponible)</button>
+  </section>
+  <section id="rejoindre" hidden>
+    <h2>Rejoindre une compétition</h2>
+    <label>Code de la compétition<input maxlength="8" autocapitalize="characters" autocomplete="off"></label>
+    <button type="button" class="bouton plein" disabled>Rejoindre (bientôt disponible)</button>
+  </section>
+  <section id="reprendre" hidden>
+    <h2>Reprendre ma compétition</h2>
+    <label>Code de récupération<input autocapitalize="characters" autocomplete="off"></label>
+    <button type="button" class="bouton plein" disabled>Reprendre (bientôt disponible)</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

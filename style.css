@@ -1,0 +1,23 @@
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald-latin-wght-normal.woff2) format("woff2")}
+:root{--noir:#111;--or:#D6B56C;--ivoire:#FAF9F6;--blanc:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivoire);color:var(--noir);font:400 18px/1.4 Oswald,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{text-align:center;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;border-bottom:3px solid var(--or)}
+header a{color:var(--noir);text-decoration:none;text-transform:uppercase;font-weight:700;font-size:26px}
+main{max-width:420px;margin:auto;padding:20px}
+section:not([hidden]){display:flex;flex-direction:column;gap:14px}
+h1,h2{margin:0;font-weight:700;text-align:center;line-height:1.15}
+h1{font-size:40px}
+.terrain{width:min(100%,260px);aspect-ratio:3/4;margin:auto;border:2px solid var(--noir);background-color:var(--blanc);
+ --p:radial-gradient(circle,var(--or) 0 9px,var(--noir) 10px 11px,transparent 12px);
+ background-image:var(--p),var(--p),var(--p),var(--p),var(--p),var(--p),var(--p),var(--p),var(--p),var(--p),var(--p),linear-gradient(var(--or),var(--or));
+ background-repeat:no-repeat;background-size:26px 26px,26px 26px,26px 26px,26px 26px,26px 26px,26px 26px,26px 26px,26px 26px,26px 26px,26px 26px,26px 26px,100% 2px;
+ background-position:15% 18%,50% 12%,85% 18%,22% 43%,50% 50%,78% 43%,8% 70%,35% 76%,65% 76%,92% 70%,50% 96%,0 50%}
+.bouton{display:block;width:100%;min-height:52px;padding:12px;text-align:center;text-decoration:none;font:600 19px Oswald,sans-serif;color:var(--noir);background:var(--blanc);border:2px solid var(--noir);border-radius:6px;cursor:pointer}
+.plein{background:var(--noir);color:var(--or)}
+.bouton:disabled{opacity:.55;cursor:default}
+.lien{text-align:center;color:var(--noir);padding:8px;text-decoration-color:var(--or)}
+label{display:flex;flex-direction:column;gap:4px;font-weight:500}
+input,select{min-height:48px;padding:8px 12px;font:400 18px Oswald,sans-serif;border:2px solid var(--or);border-radius:6px;background:var(--blanc);color:var(--noir)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
