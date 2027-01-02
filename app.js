@@ -12,12 +12,16 @@ function afficher() {
   scrollTo(0, 0);
   if (cible.id === 'salon') ouvrirSalon(id);
   if (cible.id === 'equipe') ouvrirEquipe(id);
+  if (cible.id === 'draft') ouvrirDraft(id);
   if (cible.id === 'reprendre') listerMesCompetitions();
 }
 
 async function ouvrirSalon(id) {
   ['#salon-nom', '#salon-code', '#salon-places', '#equipes'].forEach(s => $(s).textContent = '');
   $('#personnaliser').hidden = true;
+  $('#aller-draft').hidden = true;
+  $('#revelation').replaceChildren();
+  let dejaRevele = false;
   const code = recuperation[id];
   $('#recup').hidden = !code;
   if (code) $('#recup').textContent = `Ton code de récupération : ${code}. Note-le : il ne sera plus affiché après fermeture de la page.`;
@@ -35,13 +39,27 @@ async function ouvrirSalon(id) {
         const texte = document.createElement('span');
         texte.textContent = e.nom + (e.hote ? ' (hôte)' : '') + (e.moi ? ' : toi' : '');
         const etat = document.createElement('small');
-        etat.textContent = e.prete ? 'Maillot choisi' : 'En préparation';
+        etat.textContent = e.validee ? 'Prêt' : e.tirages ? `Draft ${e.tirages}/11` : e.prete ? 'Maillot choisi' : 'En préparation';
+        if (e.note != null && (e.validee || e.moi)) etat.textContent += ` · note ${e.note}`;
         texte.append(etat);
         li.append(maillot(e.nom, e.couleur1, e.couleur2, e.modele), texte);
         return li;
       }));
       $('#personnaliser').href = '#equipe/' + id;
       $('#personnaliser').hidden = false;
+      const moi = s.equipes.find(e => e.moi);
+      $('#aller-draft').href = '#draft/' + id;
+      $('#aller-draft').textContent = moi.tirages === 0 ? 'Commencer ma draft' : moi.tirages < 11 ? 'Reprendre ma draft' : moi.validee ? 'Voir ma composition' : 'Choisir ma mentalité';
+      $('#aller-draft').hidden = !moi.prete;
+      if (s.revelee && !dejaRevele) {
+        dejaRevele = true;
+        $('#revelation').replaceChildren(element('h2', '', 'Les compositions'), ...s.equipes.map(e => {
+          const bloc = element('details');
+          bloc.append(element('summary', '', `${e.nom} · ${e.note}`), maillot(e.nom, e.couleur1, e.couleur2, e.modele),
+            element('p', '', `${e.systeme} · mentalité ${MENTALITES[e.mentalite].toLowerCase()}`), terrainComposition(e.systeme, e.composition));
+          return bloc;
+        }));
+      }
     } catch (e) {
       $('#salon .erreur').textContent = e.message;
     }
@@ -74,9 +92,11 @@ async function ouvrirEquipe(id) {
     const moi = (await appeler('salon', { p_competition: id })).equipes.find(e => e.moi);
     if (location.hash !== '#equipe/' + id) return;
     nomEquipe = moi.nom;
+    formEquipe.systeme.disabled = false;
     for (const champ of ['couleur1', 'couleur2', 'modele', 'systeme']) {
       if (moi[champ]) formEquipe[champ].value = moi[champ];
     }
+    formEquipe.systeme.disabled = moi.tirages > 0;
     majApercu();
     bouton.disabled = false;
   } catch (e) {
@@ -128,7 +148,7 @@ majFormat();
 
 brancher('creer', 'creer_competition', f => ({ p_code_organisateur: f.organisateur, p_nom: f.nom, p_places: Number(f.places), p_format: f.format, p_equipe: f.equipe }));
 brancher('rejoindre', 'rejoindre_competition', f => ({ p_code: f.code, p_equipe: f.equipe }));
-brancher('equipe', 'enregistrer_equipe', f => ({ p_competition: location.hash.split('/')[1], p_couleur1: f.couleur1, p_couleur2: f.couleur2, p_modele: f.modele, p_systeme: f.systeme }));
+brancher('equipe', 'enregistrer_equipe', f => ({ p_competition: location.hash.split('/')[1], p_couleur1: f.couleur1, p_couleur2: f.couleur2, p_modele: f.modele, p_systeme: f.systeme ?? formEquipe.systeme.value }));
 brancher('reprendre', 'reprendre_equipe', f => ({ p_recuperation: f.recuperation }));
 
 $('#hasard').onclick = () => {

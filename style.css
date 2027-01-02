@@ -35,4 +35,25 @@ li{display:flex;align-items:center;gap:12px}
 li .maillot{width:64px;flex:none}
 li small{display:block;font-weight:400}
 .pelouse{position:relative;width:100%;aspect-ratio:3/4;border:2px solid var(--noir);border-radius:6px;background:linear-gradient(var(--or),var(--or)) center/100% 2px no-repeat var(--blanc)}
-.pelouse span{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--noir);color:var(--or);border:2px solid var(--or);font-weight:600;font-size:15px}
+.pelouse>span{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--noir);color:var(--or);border:2px solid var(--or);font-weight:600;font-size:15px}
+#draft-zone,#revelation{display:flex;flex-direction:column;gap:14px}
+#revelation:empty{display:none}
+summary{min-height:48px;padding:12px;border:2px solid var(--or);border-radius:6px;font-weight:600;cursor:pointer}
+.note-equipe{font-size:24px;font-weight:700}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.carte{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:3px solid transparent;border-radius:10px;font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.carte b{font-size:34px;font-weight:700}
+.carte.choisie{border-color:var(--noir);box-shadow:0 0 0 3px var(--or)}
+.carte-argent{background:linear-gradient(160deg,#f1f2f4,#c3c7cd);color:var(--noir)}
+.carte-or{background:linear-gradient(160deg,#f4e2b3,#d6b56c);color:var(--noir)}
+.carte-noir{background:linear-gradient(160deg,#2b2b2b,#0a0a0a);color:var(--or)}
+.carte.carte-noir{border-color:var(--or)}
+.compo{aspect-ratio:3/5}
+.compo .place{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;width:19%;min-height:58px;padding:2px;border:2px solid var(--or);border-radius:8px;font:500 12px/1.15 "Barlow Semi Condensed",sans-serif;text-align:center;overflow:hidden}
+.compo div.place:not([class*=carte-]),.compo button.place{background:var(--blanc);color:var(--noir)}
+.compo button.place{cursor:pointer;border-style:dashed}
+.compo button.place:disabled{opacity:.4;cursor:default}
+.compo .place b{font-size:15px}
+.compo .place span{max-width:100%;overflow-wrap:anywhere}
+button.lien{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
+#revelation .maillot{display:block;width:160px;margin:12px auto}

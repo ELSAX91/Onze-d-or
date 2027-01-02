@@ -59,6 +59,8 @@
     <p id="salon-places"></p>
     <ul id="equipes"></ul>
     <a class="bouton plein" id="personnaliser" href="#accueil" hidden>Personnaliser mon équipe</a>
+    <a class="bouton plein" id="aller-draft" href="#accueil" hidden>Commencer ma draft</a>
+    <div id="revelation"></div>
     <p class="erreur" role="alert"></p>
     <a class="lien" href="#accueil">Retour à l’accueil</a>
   </section>
@@ -78,10 +80,17 @@
     </form>
     <a class="lien" id="retour" href="#accueil">Retour au salon</a>
   </section>
+  <section id="draft" hidden>
+    <h2 id="draft-titre">Draft</h2>
+    <p class="erreur" role="alert"></p>
+    <div id="draft-zone"></div>
+    <a class="lien" id="draft-retour" href="#accueil">Retour au salon</a>
+  </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script src="team.js"></script>
+<script src="draft.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
