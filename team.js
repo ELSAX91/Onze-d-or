@@ -5,6 +5,9 @@ const MODELES = { uni: 'Uni', rayures: 'Rayures verticales', bandes: 'Bandes hor
 const SYSTEMES = {
   '4-3-3': ['DG DC DC DD', 'MC MDC MC', 'AG BU AD'],
   '4-4-2': ['DG DC DC DD', 'MG MC MC MD', 'BU BU'],
+  '4-4-2 losange': ['DG DC DC DD', 'MDC', 'MC MC', 'MOC', 'BU BU'],
+  '4-3-1-2': ['DG DC DC DD', 'MC MDC MC', 'MOC', 'BU BU'],
+  '4-3-2-1': ['DG DC DC DD', 'MC MDC MC', 'MOC MOC', 'BU'],
   '4-2-3-1': ['DG DC DC DD', 'MDC MDC', 'MG MOC MD', 'BU'],
   '3-5-2': ['DC DC DC', 'MG MC MDC MC MD', 'BU BU'],
   '3-4-3': ['DC DC DC', 'MG MC MC MD', 'AG BU AD'],

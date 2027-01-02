@@ -4,7 +4,7 @@
 
 ## Installer la base (une seule fois)
 1. Supabase > Authentication > Sign In / Providers : activer « Allow anonymous sign-ins ».
-2. Supabase > SQL Editor > New query : coller tout `supabase/schema.sql`, puis Run. Faire de même ensuite, dans l'ordre, avec `etape3.sql`, `etape4.sql`, puis le fichier privé `joueurs.sql` (hors dépôt).
+2. Supabase > SQL Editor > New query : coller tout `supabase/schema.sql`, puis Run. Faire de même ensuite, dans l'ordre, avec `etape3.sql`, `etape4.sql`, `etape5.sql`, puis le fichier privé `joueurs.sql` (hors dépôt).
 3. Nouvelle requête, avec ta propre phrase (12 caractères minimum), puis Run :
    `select private.definir_code_organisateur('ta phrase secrète');`
 

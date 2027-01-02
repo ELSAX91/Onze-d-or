@@ -50,10 +50,27 @@ summary{min-height:48px;padding:12px;border:2px solid var(--or);border-radius:6p
 .carte.carte-noir{border-color:var(--or)}
 .compo{aspect-ratio:3/5}
 .compo .place{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;width:19%;min-height:58px;padding:2px;border:2px solid var(--or);border-radius:8px;font:500 12px/1.15 "Barlow Semi Condensed",sans-serif;text-align:center;overflow:hidden}
-.compo div.place:not([class*=carte-]),.compo button.place{background:var(--blanc);color:var(--noir)}
-.compo button.place{cursor:pointer;border-style:dashed}
+.compo .place:not([class*=carte-]){background:var(--blanc);color:var(--noir)}
+.compo button.place{cursor:pointer}
+.compo button.place:not([class*=carte-]){border-style:dashed}
 .compo button.place:disabled{opacity:.4;cursor:default}
 .compo .place b{font-size:15px}
 .compo .place span{max-width:100%;overflow-wrap:anywhere}
 button.lien{border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
 #revelation .maillot{display:block;width:160px;margin:12px auto}
+/* Terrain compact pour tout voir sans descendre. */
+.pelouse,.compo{aspect-ratio:auto;height:clamp(420px,56svh,480px)}
+#draft-zone{gap:10px}
+#draft h2{font-size:22px}
+.carte{padding:6px;gap:1px;min-height:98px;justify-content:center}
+.carte b{font-size:28px}
+.compo .place{min-height:52px;width:19%;font-size:10.5px}
+.compo .place b{font-size:14px}
+.compo button.place[class*=carte-]{cursor:pointer}
+.compo button.place[class*=carte-]:disabled{cursor:default;opacity:1}
+.compo .place.choisi{outline:4px solid var(--noir);outline-offset:1px}
+.compo .place.possible{outline:4px dashed var(--or);outline-offset:1px}
+.carte.tourne{animation:defile .12s linear infinite}
+@keyframes defile{50%{transform:translateY(3px)}}
+.mentalites{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mentalites .bouton{font-size:16px;padding:8px 2px}
