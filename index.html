@@ -58,12 +58,30 @@
     <p id="recup" class="encadre" hidden></p>
     <p id="salon-places"></p>
     <ul id="equipes"></ul>
+    <a class="bouton plein" id="personnaliser" href="#accueil" hidden>Personnaliser mon équipe</a>
     <p class="erreur" role="alert"></p>
     <a class="lien" href="#accueil">Retour à l’accueil</a>
+  </section>
+  <section id="equipe" hidden>
+    <h2>Mon équipe</h2>
+    <div id="apercu"></div>
+    <form>
+      <div class="couleurs">
+        <label>Couleur principale<input type="color" name="couleur1" value="#111111"></label>
+        <label>Couleur secondaire<input type="color" name="couleur2" value="#D6B56C"></label>
+      </div>
+      <label>Modèle de maillot<select name="modele"></select></label>
+      <label>Système tactique<select name="systeme" required></select></label>
+      <div class="pelouse" id="pelouse"></div>
+      <button class="bouton plein" disabled>Enregistrer</button>
+      <p class="erreur" role="alert"></p>
+    </form>
+    <a class="lien" id="retour" href="#accueil">Retour au salon</a>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
+<script src="team.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

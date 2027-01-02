@@ -1,10 +1,10 @@
 # Onze d'Or
 
-Étape 2 : créer une compétition, la rejoindre avec un code, retrouver son équipe. La draft arrive ensuite.
+Étapes 2 et 3 : compétitions, maillot et système tactique. La draft arrive ensuite.
 
 ## Installer la base (une seule fois)
 1. Supabase > Authentication > Sign In / Providers : activer « Allow anonymous sign-ins ».
-2. Supabase > SQL Editor > New query : coller tout `supabase/schema.sql`, puis Run.
+2. Supabase > SQL Editor > New query : coller tout `supabase/schema.sql`, puis Run. Faire de même ensuite avec `supabase/etape3.sql`.
 3. Nouvelle requête, avec ta propre phrase (12 caractères minimum), puis Run :
    `select private.definir_code_organisateur('ta phrase secrète');`
 

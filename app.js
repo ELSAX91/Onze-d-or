@@ -11,11 +11,13 @@ function afficher() {
   clearInterval(minuterie);
   scrollTo(0, 0);
   if (cible.id === 'salon') ouvrirSalon(id);
+  if (cible.id === 'equipe') ouvrirEquipe(id);
   if (cible.id === 'reprendre') listerMesCompetitions();
 }
 
 async function ouvrirSalon(id) {
   ['#salon-nom', '#salon-code', '#salon-places', '#equipes'].forEach(s => $(s).textContent = '');
+  $('#personnaliser').hidden = true;
   const code = recuperation[id];
   $('#recup').hidden = !code;
   if (code) $('#recup').textContent = `Ton code de récupération : ${code}. Note-le : il ne sera plus affiché après fermeture de la page.`;
@@ -30,9 +32,16 @@ async function ouvrirSalon(id) {
       $('#salon-places').textContent = `${s.equipes.length} équipe(s) sur ${s.places}`;
       $('#equipes').replaceChildren(...s.equipes.map(e => {
         const li = document.createElement('li');
-        li.textContent = e.nom + (e.hote ? ' (hôte)' : '') + (e.moi ? ' : toi' : '');
+        const texte = document.createElement('span');
+        texte.textContent = e.nom + (e.hote ? ' (hôte)' : '') + (e.moi ? ' : toi' : '');
+        const etat = document.createElement('small');
+        etat.textContent = e.prete ? 'Maillot choisi' : 'En préparation';
+        texte.append(etat);
+        li.append(maillot(e.nom, e.couleur1, e.couleur2, e.modele), texte);
         return li;
       }));
+      $('#personnaliser').href = '#equipe/' + id;
+      $('#personnaliser').hidden = false;
     } catch (e) {
       $('#salon .erreur').textContent = e.message;
     }
@@ -40,6 +49,39 @@ async function ouvrirSalon(id) {
   await actualiser();
   clearInterval(minuterie);
   if (location.hash === '#salon/' + id) minuterie = setInterval(actualiser, 5000);
+}
+
+const formEquipe = $('#equipe form');
+let nomEquipe = '';
+formEquipe.modele.append(...Object.entries(MODELES).map(([valeur, texte]) => new Option(texte, valeur)));
+formEquipe.systeme.append(new Option('Choisir…', ''), ...Object.keys(SYSTEMES).map(s => new Option(s, s)));
+
+function majApercu() {
+  const f = formEquipe;
+  $('#apercu').replaceChildren(maillot(nomEquipe, f.couleur1.value, f.couleur2.value, f.modele.value));
+  dessinerSysteme($('#pelouse'), f.systeme.value);
+}
+formEquipe.oninput = majApercu;
+
+async function ouvrirEquipe(id) {
+  const bouton = formEquipe.querySelector('.plein');
+  bouton.disabled = true;
+  formEquipe.reset();
+  $('#apercu').replaceChildren();
+  $('#pelouse').replaceChildren();
+  $('#retour').href = '#salon/' + id;
+  try {
+    const moi = (await appeler('salon', { p_competition: id })).equipes.find(e => e.moi);
+    if (location.hash !== '#equipe/' + id) return;
+    nomEquipe = moi.nom;
+    for (const champ of ['couleur1', 'couleur2', 'modele', 'systeme']) {
+      if (moi[champ]) formEquipe[champ].value = moi[champ];
+    }
+    majApercu();
+    bouton.disabled = false;
+  } catch (e) {
+    $('#equipe .erreur').textContent = e.message;
+  }
 }
 
 async function listerMesCompetitions() {
@@ -86,6 +128,7 @@ majFormat();
 
 brancher('creer', 'creer_competition', f => ({ p_code_organisateur: f.organisateur, p_nom: f.nom, p_places: Number(f.places), p_format: f.format, p_equipe: f.equipe }));
 brancher('rejoindre', 'rejoindre_competition', f => ({ p_code: f.code, p_equipe: f.equipe }));
+brancher('equipe', 'enregistrer_equipe', f => ({ p_competition: location.hash.split('/')[1], p_couleur1: f.couleur1, p_couleur2: f.couleur2, p_modele: f.modele, p_systeme: f.systeme }));
 brancher('reprendre', 'reprendre_equipe', f => ({ p_recuperation: f.recuperation }));
 
 $('#hasard').onclick = () => {
